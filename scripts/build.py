@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))
 RESEARCH = json.loads((ROOT/'content/research.json').read_text(encoding='utf-8'))
 SCHOLAR = 'https://scholar.google.com/citations?user=vwYRxDoAAAAJ&hl=en'
-PROFILE = 'https://mae.ufl.edu/people/profiles/yu-wang/'
+PROFILE = 'https://mae.ufl.edu/people/name/yu-wang/'
 NOTES = 'https://drive.google.com/file/d/1JTJWcs9-e6gTbjv6CqWd5kB8aI3zXcfB/view'
 STYLE_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 NAV = [('index.html','PI'),('research.html','Research'),('teaching.html','Teaching'),('people.html','Team')]
