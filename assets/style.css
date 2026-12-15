@@ -169,7 +169,9 @@ nav a:hover, nav a[aria-current='page'] { color: var(--accent); text-decoration:
 .course-number { font-size: 16px; color: var(--muted); }
 .course-number strong { display: block; font-size: 26px; color: var(--ink); }
 .course-number span { display: block; font-size: 12px; margin-top: 10px; }
-.course-notes { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 15px; }
+.course-notes { border-top: 1px solid var(--line); font-size: 15px; }
+.course-notes p { max-width: 80ch; }
+.course-notes p:last-child { margin-bottom: 0; }
 .news-section h2 { font-size: 22px; }
 .news-item { display: grid; grid-template-columns: 155px 1fr; gap: 24px; border-top: 1px solid var(--line); padding-block: 22px; font-size: 14px; }
 .news-date { font-size: 12px; color: var(--muted); }

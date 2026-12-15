@@ -1,13 +1,19 @@
 [
   {
     "date": "2026",
+    "text": "Congratulations to {link} on earning his Ph.D. in Mechanical Engineering!",
+    "label": "Zetong Xuan",
+    "url": "people.html#zetong-xuan"
+  },
+  {
+    "date": "2026",
     "text": "IEEE Transactions on Automatic Control accepted Zetong Xuan and Yu Wang’s {link}.",
     "label": "paper on constrained planning",
     "url": "https://arxiv.org/abs/2608.05021"
   },
   {
     "date": "2026",
-    "text": "Our work study how to {link} in their IEEE CDC paper.",
+    "text": "In our IEEE CDC paper, we study how to {link}.",
     "label": "learn dynamics from noisy or partial observations",
     "url": "research.html#physical-dynamics"
   },

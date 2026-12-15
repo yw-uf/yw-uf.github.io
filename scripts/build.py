@@ -117,10 +117,10 @@ def people():
                     links += link(a['url'],esc(a['label'])+' ↗','text-link')
                 else:
                     links += link(a['url'],esc(a['label'])+' ↗' if a.get('kind')=='overview' else esc(a.get('kind','Dissertation'))+': '+esc(a['label'])+' ↗','text-link')
-            photo = ''
+            member_id = f' id="{esc(p["id"])}"' if p.get('id') else ''
             dates = f'<p class="person-dates">{esc(p["dates"])}</p>' if p.get('dates') else ''
             bio = f'<p class="person-bio">{esc(p["bio"])}</p>' if p.get('bio') and p['name']!='Yu Wang' else ''
-            body += f'<article class="person">{photo}<div class="person-copy"><h3>{esc(p["name"])}</h3><p class="person-role">{esc(p["role"])}</p>{dates}{bio}{links}</div></article>'
+            body += f'<article class="person"{member_id}><div class="person-copy"><h3>{esc(p["name"])}</h3><p class="person-role">{esc(p["role"])}</p>{dates}{bio}{links}</div></article>'
         body += '</div></section>'
     return body
 
@@ -204,30 +204,33 @@ def profile():
       </ul>
     </section>'''
 
-def course(number, level, heading, url, about=''):
+def course(number, level, heading, url, credit):
     return f'''<section id="eml-{number}" class="wrap course section" aria-labelledby="course-{number}">
       <div class="course-number">EML<br><strong>{number}</strong><span>University of Florida</span></div>
       <div>
         <p class="eyebrow">{esc(level)} course</p>
         <h2 id="course-{number}">{esc(heading)}</h2>
         <a class="button" href="{esc(url)}" aria-label="Read the course notes on Overleaf for EML {number}">Read the course notes on Overleaf ↗</a>
-        {about}
+        <p class="course-credit">{credit}</p>
       </div>
     </section>'''
 
 def teaching():
     body = title('Teaching', 'Teaching', 'Course materials and notes from Yu Wang at the University of Florida.')
-    credit_4312 = '<p class="course-credit">I’m grateful to Amor Menezes and Matthew Hale for sharing their notes.</p>'
+    credit_4312 = 'I’m grateful to Amor Menezes and Matthew Hale for sharing their notes.'
     body += course(4312, 'Undergraduate', 'Control of Mechanical Engineering Systems', EML_4312_NOTES, credit_4312)
-    credit_6048 = ('<p class="course-credit">These notes are based on the second edition of '
-                   '<em>Reinforcement Learning: An Introduction</em> by Richard S. Sutton and Andrew G. Barto.</p>')
+    credit_6048 = ('These notes are based on the second edition of '
+                   '<em>Reinforcement Learning: An Introduction</em> by Richard S. Sutton and Andrew G. Barto.')
     body += course(6048, 'Graduate', 'Machine Learning and System Control', EML_6048_NOTES, credit_6048)
-    about_6352 = f'''<p class="course-credit">I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials.</p>
-        <div class="course-notes"><h3>About these notes</h3>
+    credit_6352 = ('I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s '
+                   '<em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. '
+                   'Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials.')
+    body += course(6352, 'Graduate', 'Optimal Estimation and Kalman Filtering', EML_6352_NOTES, credit_6352)
+    body += f'''<section class="wrap section course-notes" aria-labelledby="about-these-notes">
+      <h2 id="about-these-notes">About these notes</h2>
       <p>I really enjoyed the pedagogical style of David Tong’s {link('https://www.damtp.cam.ac.uk/user/tong/teaching.html','lecture notes on theoretical physics')}. I try to follow his example, but I’m not quite there yet.</p>
       <p>I also used AI tools to help polish the final text.</p>
-    </div>'''
-    body += course(6352, 'Graduate', 'Optimal Estimation and Kalman Filtering', EML_6352_NOTES, about_6352)
+    </section>'''
     return body
 
 def news():

@@ -19,12 +19,13 @@
     },
     {
       "name": "Zetong Xuan",
-      "role": "Ph.D. Student",
-      "group": "Ph.D. Students",
+      "id": "zetong-xuan",
+      "role": "Ph.D. in Mechanical Engineering",
+      "group": "Alumni",
       "image": "",
-      "bio": "Zetong Xuan received his Bachelor’s degree in Aircraft Design and Engineering in 2019 from Nanjing University of Aeronautics and Astronautics, China, and his Master of Science degree in Mechanical Engineering in Dec 2021 from the University of Florida. He is currently pursuing a Ph.D. degree in Mechanical Engineering under the guidance of Dr. Yu Wang. His research interests include control theory and reinforcement learning.",
+      "bio": "Zetong Xuan earned his Ph.D. in Mechanical Engineering at the University of Florida under the supervision of Dr. Yu Wang. He received his M.S. in Mechanical Engineering from UF in 2021 and his bachelor’s degree in Aircraft Design and Engineering from Nanjing University of Aeronautics and Astronautics in 2019. His research interests include control theory and reinforcement learning.",
       "links": [],
-      "dates": "2022–present"
+      "dates": "2022–2026"
     },
     {
       "name": "Nathaniel Smith",
