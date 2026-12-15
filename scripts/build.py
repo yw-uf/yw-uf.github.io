@@ -155,8 +155,7 @@ def profile():
         control theory, and formal methods to help robots learn from human feedback,
         predict motion from noisy measurements, and plan safe actions.</p>
         <div class="hero-actions">
-          <a href="research.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 4 2 6-8M17 4h4v4"/></svg>Research</a>
-          <a href="{esc(SCHOLAR)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM6 11.5v5q6 5 12 0v-5M22 10v6"/></svg>Google Scholar</a>
+          <a href="{esc(SCHOLAR)}" title="View Yu Wang’s research on Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 4 2 6-8M17 4h4v4"/></svg>Research</a>
           <a href="mailto:{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
           <a href="{PROFILE}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>UF profile</a>
         </div>

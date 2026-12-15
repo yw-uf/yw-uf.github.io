@@ -200,10 +200,11 @@
     },
     {
       "name": "Nathan H. Impreso",
-      "role": "Former Undergraduate Researcher · Honors Thesis",
-      "group": "Alumni",
+      "id": "nathan-impreso",
+      "role": "Incoming Ph.D. Student",
+      "group": "Ph.D. Students",
       "image": "",
-      "bio": "Nathan Impreso was an undergraduate researcher in Mechanical Engineering at the University of Florida. His interests include autonomous vehicle design and implementation.",
+      "bio": "Nathan Impreso was an undergraduate researcher in Mechanical Engineering at the University of Florida from 2022 to 2023. His interests include autonomous vehicle design and implementation.",
       "links": [
         {
           "label": "Indoor Testbed for Autonomous Vehicles and Comparative Case Study of Pose Estimation by Motion Capture and IMU",
@@ -211,7 +212,7 @@
           "url": "https://ufdcimages.uflib.ufl.edu/AA/00/09/84/10/00001/Impreso_Nathan_Honors_Thesis.pdf"
         }
       ],
-      "dates": "2022–2023"
+      "dates": "Starting in 2027"
     },
     {
       "name": "Jason T. Hackett",
