@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026",
+    "text": "IEEE Transactions on Automatic Control accepted Zetong Xuan and Yu Wang’s {link}.",
+    "label": "paper on constrained planning",
+    "url": "https://arxiv.org/abs/2608.05021"
+  },
+  {
+    "date": "2026",
+    "text": "Haowei Chen and colleagues study how to {link} in their IEEE CDC paper.",
+    "label": "learn dynamics from noisy or partial observations",
+    "url": "research.html#physical-dynamics"
+  },
+  {
+    "date": "2026",
+    "text": "We welcomed {link} to the lab as a master’s student in applied data science.",
+    "label": "Roop Yaswanth",
+    "url": "people.html#masters-students"
+  },
+  {
+    "date": "2025–26",
+    "text": "Quang Pham’s undergraduate honors thesis featured a jumping quadruped robot. {link}",
+    "label": "Watch the 40-second demo",
+    "url": "assets/videos/quang-pham-quadruped-demo.mp4"
+  },
+  {
+    "date": "July 2025",
+    "text": "An ICML workshop featured Nathaniel Smith, Nicholas Hirsch, and Yu Wang’s {link}.",
+    "label": "paper on learning from human feedback",
+    "url": "https://openreview.net/pdf?id=MpWkf0l91m"
+  }
+]

@@ -1,6 +1,6 @@
 # Embodied Intelligence Lab · Yu Wang
 
-Minimal lab website with four separate pages: PI (index.html), Research, Teaching, and Team, built for GitHub Pages. Each tab displays its content directly without subtabs or collapsed biographies. Lists use one column. Research has three themes with conceptual illustrations, full CV-based citations, and a Google Scholar link. Team and PI pages contain no portraits. No npm packages or Python dependencies required.
+The site has four pages for GitHub Pages. Home (`index.html`) introduces Yu Wang and the lab, followed by Lab Highlights, academic appointments, education, and affiliations. Research covers three themes with illustrations and selected papers. Teaching and Team contain course materials and the lab roster. The build uses only the Python standard library.
 
 ## Preview locally
 
@@ -17,13 +17,14 @@ To run the server in a terminal instead:
 ```powershell
 python scripts/build.py
 python scripts/check_site.py
-python -m http.server 8000 --directory _site
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
 Open http://localhost:8000. Edit source files, then rerun the build to see changes.
 
 ## Maintain content
 
+- Edit `content/highlights.json` to update Lab Highlights. The homepage follows the file order. Keep roughly five entries, newest first. Use one `{link}` marker in each sentence. The build inserts the linked `label` there and uses `url` for its destination. Dates can be a year, a time span, or a month and year.
 - `content/site.json`: people, biographies, publication citations and links, research descriptions, and news. Move a person to alumni by changing their `group` to `Alumni`; update their role and biography too.
 - `content/research.json`: three research themes, selected recent papers, illustration paths, and sponsors.
 - `scripts/build.py`: homepage, Yu Wang's profile, education, teaching, common header/footer, and page templates.
@@ -57,7 +58,7 @@ Imported October 3, 2026 from the user-supplied websites:
 - https://faculty.eng.ufl.edu/smart-autonomy-lab/publications/
 - https://faculty.eng.ufl.edu/smart-autonomy-lab/lab-news/
 
-The original import contains 42 publication entries and 13 news announcements, retained in the source data for reference. The roster displays 15 people, updated from the supplied CV, factual project descriptions, and explicit roster corrections. The undergraduate section shows “To be updated.”; its previous entries remain in the source data. Noah A. Touchton and Audley Tchatcheun appear under Alumni. Research highlights use recent work from the CV. News and the legacy publications archive are not generated as website pages. Recommendation letters are not included in the repository or build output.
+The original import contains 42 publication entries and 13 news announcements, retained in the source data for reference. The roster displays 15 people, updated from the supplied CV, factual project descriptions, and explicit roster corrections. The archived undergraduate roster stays in the source data and is hidden on Team. Noah A. Touchton and Audley Tchatcheun appear under Alumni. Research highlights use recent work from the CV. The build omits the legacy news and publications pages. Recommendation letters are excluded from the repository and build output.
 
 Raw downloaded source pages stay in ignored `migration/sources/` for comparison. `scripts/import_content.py` is a one-time migration utility; running it again overwrites content edits. `migration/assets.json` records the original image URLs. The supplied CV stays outside the repository.
 

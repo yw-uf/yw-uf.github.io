@@ -1,5 +1,6 @@
 """Check generated pages for missing local links, images, fragments, and content."""
 from pathlib import Path
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import json
@@ -35,13 +36,20 @@ for path,page in pages.items():
         if url.fragment and target.suffix=='.html':
             assert unquote(url.fragment) in pages[target].ids, f'Missing fragment: {ref}'
 data = json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))
+highlights = json.loads((ROOT/'content/highlights.json').read_text(encoding='utf-8'))
+home = pages[SITE/'index.html']
+home_html = (SITE/'index.html').read_text(encoding='utf-8')
+assert 'highlights' in home.ids and '>Lab Highlights</h2>' in home_html, 'Missing Lab Highlights'
+assert highlights and home_html.count('class="highlight-link"') == len(highlights), 'Missing highlight links'
+for item in highlights:
+    assert escape(item['label']) in home_html and item['url'] in home.refs, 'Invalid highlight: ' + item['label']
+assert any(url.startswith('mailto:') for url in home.refs), 'Missing faculty email link'
 research = json.loads((ROOT/'content/research.json').read_text(encoding='utf-8'))
 research_html = (SITE/'research.html').read_text(encoding='utf-8')
 selected = [p for theme in research['themes'] for p in theme['papers']]
-from html import escape
 assert all(escape(p['title']) in research_html for p in selected), 'Selected paper lost during rendering'
 people_html = (SITE/'people.html').read_text(encoding='utf-8')
 visible_people = [p for p in data['people'] if p['group']!='Undergraduate Researchers']
 assert people_html.count('class="person"')==len(visible_people), 'Person lost during rendering'
-assert 'Undergraduate Researchers</h2><p class="subtle">To be updated.</p>' in people_html, 'Undergraduate section should show the update notice'
-print(f'Validated {len(pages)} pages, local resources, fragments, {len(selected)} selected papers, and {len(visible_people)} people.')
+assert 'To be updated.' not in people_html, 'Hide unpopulated roster sections'
+print(f'Validated {len(pages)} pages, local resources, fragments, {len(highlights)} highlights, {len(selected)} selected papers, and {len(visible_people)} people.')

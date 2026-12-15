@@ -1,4 +1,4 @@
-"""Generate a portable, dependency-free GitHub Pages website from content/site.json."""
+"""Generate a portable, dependency-free GitHub Pages website from content/."""
 from pathlib import Path
 from html import escape as esc
 import json
@@ -10,11 +10,13 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT/'content/site.json').read_text(encoding='utf-8'))
 RESEARCH = json.loads((ROOT/'content/research.json').read_text(encoding='utf-8'))
+HIGHLIGHTS = json.loads((ROOT/'content/highlights.json').read_text(encoding='utf-8'))
 SCHOLAR = 'https://scholar.google.com/citations?user=vwYRxDoAAAAJ&hl=en'
 PROFILE = 'https://mae.ufl.edu/people/name/yu-wang/'
+EMAIL = 'yuwang1@ufl.edu'
 NOTES = 'https://drive.google.com/file/d/1JTJWcs9-e6gTbjv6CqWd5kB8aI3zXcfB/view'
 STYLE_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
-NAV = [('index.html','PI'),('research.html','Research'),('teaching.html','Teaching'),('people.html','Team')]
+NAV = [('index.html','Home'),('research.html','Research'),('teaching.html','Teaching'),('people.html','Team')]
 
 def link(url, label, cls=''):
     if url == 'yu-wang.html':
@@ -27,16 +29,32 @@ def title(kicker, heading, description=''):
 
 def shell(filename, heading, body):
     active = filename
+    page_title = ('Yu Wang | Embodied Intelligence Lab | University of Florida'
+                  if filename == 'index.html' else f'{heading} | Yu Wang')
+    description = ('Yu Wang leads the Embodied Intelligence Lab at the University of Florida. '
+                   'The lab studies machine learning, control theory, and formal methods for robotics.')
     nav = ''.join(f'<a href="{url}"'+(' aria-current="page"' if url==active else '')+f'>{label}</a>' for url,label in NAV)
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading} | Yu Wang</title>
-<meta name="description" content="Embodied Intelligence Lab at the University of Florida. Yu Wang's research in assured autonomy, machine learning, formal methods, and control theory.">
-<meta name="theme-color" content="#123d48"><meta property="og:title" content="{heading} | Embodied Intelligence Lab"><meta property="og:description" content="Assured autonomy through learning, logic, and control. University of Florida · Yu Wang."><meta property="og:type" content="website">
+<title>{page_title}</title>
+<meta name="description" content="{description}">
+<meta name="theme-color" content="#183851"><meta property="og:title" content="{page_title}"><meta property="og:description" content="{description}"><meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v={STYLE_VERSION}"><script defer src="assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="university-bar"><div class="wrap">University of Florida <span>Mechanical &amp; Aerospace Engineering</span></div></div>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="Embodied Intelligence Lab home"><span>Embodied Intelligence Lab<small>Yu Wang · University of Florida</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">{nav}</nav></div></header>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html" aria-label="Embodied Intelligence Lab home">
+  <svg aria-hidden="true" width="47" height="38" viewBox="0 0 47 38" fill="none">
+    <path d="M3 31C10 1 32 -10 43 30" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M3 31Q21 2 43 30" stroke="#148790" stroke-width="2.4"/>
+    <circle cx="3.5" cy="30.5" r="3.5" fill="currentColor"/>
+    <circle cx="22" cy="6" r="3.6" fill="currentColor"/>
+    <circle cx="23" cy="16.3" r="3.2" fill="#148790"/>
+    <circle cx="43" cy="30" r="4" fill="#dc793e"/>
+  </svg>
+  <span>Embodied Intelligence Lab<small>Yu Wang · University of Florida</small></span>
+</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">{nav}</nav></div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap footer-grid"><div><a class="footer-brand" href="index.html">Yu Wang · University of Florida</a></div></div></footer></body></html>'''
 
@@ -80,9 +98,10 @@ def people():
     groups = [g for g in groups if g != 'Alumni'] + (['Alumni'] if 'Alumni' in groups else [])
     for group in groups:
         if group == 'Undergraduate Researchers':
-            body += '<section class="wrap people-section"><h2>Undergraduate Researchers</h2><p class="subtle">To be updated.</p></section>'
+            # Keep the archived names out of the current roster.
             continue
-        body += '<section class="wrap people-section"><h2>'+esc(group.replace('Master Students',"Master’s Students"))+'</h2><div class="people-grid">'
+        anchor = ' id="masters-students"' if group == 'Master Students' else ''
+        body += f'<section class="wrap people-section"{anchor}><h2>'+esc(group.replace('Master Students',"Master’s Students"))+'</h2><div class="people-grid">'
         members = [p for p in DATA['people'] if p['group']==group]
         if group == 'Alumni':
             def alumni_order(person):
@@ -110,10 +129,78 @@ def pubs():
     body += '<section class="wrap publications-section"><div class="pub-tools"><label>Search publications<input id="pub-search" type="search" placeholder="Title, author, or keyword…"></label><label>Publication type<select id="pub-type"><option value="">All types</option>'+''.join(f'<option>{esc(t)}</option>' for t in types)+'</select></label><label>Year<select id="pub-year"><option value="">All years</option>'+''.join(f'<option>{y}</option>' for y in years)+'<option>Undated</option></select></label></div><div class="pub-toolbar"><p id="pub-count" role="status">'+str(len(DATA['publications']))+' publications</p>'+link(SCHOLAR,'Google Scholar ↗','text-link')+'</div><p class="subtle">Publication details and submission statuses are retained from the original lab website.</p><ul class="publication-list" id="publications">'+publications(DATA['publications'])+'</ul><p id="pub-empty" hidden>No publications match these filters. Try a different keyword or year.</p></section>'
     return body
 
+def lab_highlights():
+    rows = []
+    for item in HIGHLIGHTS:
+        if item['text'].count('{link}') != 1:
+            raise ValueError(f"Expected one link in highlight: {item['text']}")
+        before, _, after = item['text'].partition('{link}')
+        target = link(item['url'], esc(item['label']), 'highlight-link')
+        rows.append(f'''<li><span class="highlight-date">{esc(item['date'])}</span>
+            <p>{esc(before)}{target}{esc(after)}</p></li>''')
+    return f'''<section class="wrap highlights" id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Lab Highlights</h2>
+      <ul>{''.join(rows)}</ul>
+    </section>'''
+
 def profile():
-    body = f'''<section class="wrap faculty-hero"><div><p class="eyebrow">Faculty profile</p><h1>Yu Wang</h1><p class="lede">Assistant Professor<br>Mechanical &amp; Aerospace Engineering<br>University of Florida</p><p>Affiliations: UF Transportation Institute, Florida Institute for National Security, and Florida Institute for Cybersecurity Research.</p><div class="hero-actions">{link(PROFILE,'UF directory &amp; contact ↗','text-link')}</div></div></section>
-<section class="wrap career-grid section"><div><h2>Academic appointments</h2><div class="career-item"><span>2021–Present</span><h3>University of Florida</h3><p>Assistant Professor<br>Mechanical and Aerospace Engineering</p></div><div class="career-item"><span>2018–2021</span><h3>Duke University</h3><p>Postdoctoral Associate<br>Electrical and Computer Engineering</p></div></div><div><h2>Academic background</h2><div class="career-item"><h3>University of Illinois at Urbana-Champaign</h3><ul><li>Ph.D. in Mechanical Engineering, 2018</li><li>M.S. in Statistics, 2017</li><li>M.S. in Mathematics, 2016</li><li>M.S. in Mechanical Engineering, 2014</li></ul></div><div class="career-item"><h3>Tsinghua University</h3><p>B.E. in Engineering Mechanics, 2012</p></div></div></section>'''
-    return body
+    theme = next(t for t in RESEARCH['themes'] if t['id'] == 'physical-dynamics')
+    return f'''<section class="wrap faculty-hero" aria-labelledby="faculty-name">
+      <div>
+        <h1 id="faculty-name">Yu Wang</h1>
+        <p class="faculty-role">Assistant Professor of Mechanical &amp; Aerospace Engineering<br>University of Florida</p>
+        <p class="faculty-intro">I lead the Embodied Intelligence Lab. We combine machine learning,
+        control theory, and formal methods to help robots learn from human feedback,
+        predict motion from noisy measurements, and plan safe actions.</p>
+        <div class="hero-actions">
+          <a href="research.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 4 2 6-8M17 4h4v4"/></svg>Research</a>
+          <a href="{esc(SCHOLAR)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM6 11.5v5q6 5 12 0v-5M22 10v6"/></svg>Google Scholar</a>
+          <a href="mailto:{EMAIL}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          <a href="{PROFILE}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>UF profile</a>
+        </div>
+      </div>
+      <a class="faculty-illustration" href="research.html#{theme['id']}" aria-label="Explore our research on learning physical dynamics">
+        <img src="{esc(theme['image'])}" alt="{esc(theme['image_alt'])}" width="1536" height="1024">
+      </a>
+    </section>
+    {lab_highlights()}
+    <div class="wrap career-grid">
+      <section>
+        <h2>Academic Appointments</h2>
+        <div class="career-item">
+          <h3>University of Florida</h3>
+          <p>Assistant Professor, 2021–present<br>Mechanical and Aerospace Engineering</p>
+        </div>
+        <div class="career-item">
+          <h3>Duke University</h3>
+          <p>Postdoctoral Associate, 2018–2021<br>Electrical and Computer Engineering</p>
+        </div>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <div class="career-item">
+          <h3>University of Illinois at Urbana-Champaign</h3>
+          <ul>
+            <li>Ph.D. in Mechanical Engineering, 2018</li>
+            <li>M.S. in Statistics, 2017</li>
+            <li>M.S. in Mathematics, 2016</li>
+            <li>M.S. in Mechanical Engineering, 2014</li>
+          </ul>
+        </div>
+        <div class="career-item">
+          <h3>Tsinghua University</h3>
+          <p>B.E. in Engineering Mechanics, 2012</p>
+        </div>
+      </section>
+    </div>
+    <section class="wrap faculty-affiliations">
+      <h2>Affiliations</h2>
+      <ul>
+        <li>UF Transportation Institute</li>
+        <li>Florida Institute for National Security</li>
+        <li>Florida Institute for Cybersecurity Research</li>
+      </ul>
+    </section>'''
 
 def teaching():
     return title('Teaching','Teaching','Course materials and notes from Yu Wang at the University of Florida.') + f'''<section class="wrap course section"><div class="course-number">EML<br><strong>6352</strong><span>University of Florida</span></div><div><p class="eyebrow">Graduate course</p><h2>Optimal Estimation and Kalman Filtering</h2>{link(NOTES,'Read the course notes ↗','button')}<div class="course-notes"><h3>About the notes</h3><p>In developing these notes, I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials. I also used AI tools to help polish the final text.</p><p>I really enjoyed the pedagogical style of David Tong’s {link('https://www.damtp.cam.ac.uk/user/tong/teaching.html','lecture notes on theoretical physics')}. I try to follow his example, but I’m not quite there yet.</p></div></div></section>'''
@@ -153,7 +240,7 @@ def build():
     # Remove obsolete generated pages when rebuilding an older local preview.
     for filename in ['group.html','publications.html','yu-wang.html','news.html']:
         (dest/filename).unlink(missing_ok=True)
-    pages = [('index.html','PI',profile),('research.html','Research',research),('teaching.html','Teaching',teaching),('people.html','Team',people)]
+    pages = [('index.html','Home',profile),('research.html','Research',research),('teaching.html','Teaching',teaching),('people.html','Team',people)]
     for filename,heading,render in pages:
         (dest/filename).write_text(shell(filename,heading,render()),encoding='utf-8')
     (dest/'.nojekyll').write_text('',encoding='utf-8')
