@@ -14,7 +14,9 @@ HIGHLIGHTS = json.loads((ROOT/'content/highlights.json').read_text(encoding='utf
 SCHOLAR = 'https://scholar.google.com/citations?user=vwYRxDoAAAAJ&hl=en'
 PROFILE = 'https://mae.ufl.edu/people/name/yu-wang/'
 EMAIL = 'yuwang1@ufl.edu'
-NOTES = 'https://drive.google.com/file/d/1JTJWcs9-e6gTbjv6CqWd5kB8aI3zXcfB/view'
+EML_4312_NOTES = 'https://www.overleaf.com/read/qjwprxvcjvkr#a0cdeb'
+EML_6048_NOTES = 'https://www.overleaf.com/project/6b216825f23eee3199173322/share#bdf80b22d5b712359079d5a8bd78f65d52e4005d8c63f36f'
+EML_6352_NOTES = 'https://www.overleaf.com/read/fhtfxdwkrnvf#d30227'
 STYLE_VERSION = hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 NAV = [('index.html','Home'),('research.html','Research'),('teaching.html','Teaching'),('people.html','Team')]
 
@@ -202,8 +204,30 @@ def profile():
       </ul>
     </section>'''
 
+def course(number, level, heading, url, about=''):
+    return f'''<section id="eml-{number}" class="wrap course section" aria-labelledby="course-{number}">
+      <div class="course-number">EML<br><strong>{number}</strong><span>University of Florida</span></div>
+      <div>
+        <p class="eyebrow">{esc(level)} course</p>
+        <h2 id="course-{number}">{esc(heading)}</h2>
+        <a class="button" href="{esc(url)}" aria-label="Read the course notes on Overleaf for EML {number}">Read the course notes on Overleaf ↗</a>
+        {about}
+      </div>
+    </section>'''
+
 def teaching():
-    return title('Teaching','Teaching','Course materials and notes from Yu Wang at the University of Florida.') + f'''<section class="wrap course section"><div class="course-number">EML<br><strong>6352</strong><span>University of Florida</span></div><div><p class="eyebrow">Graduate course</p><h2>Optimal Estimation and Kalman Filtering</h2>{link(NOTES,'Read the course notes ↗','button')}<div class="course-notes"><h3>About the notes</h3><p>In developing these notes, I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials. I also used AI tools to help polish the final text.</p><p>I really enjoyed the pedagogical style of David Tong’s {link('https://www.damtp.cam.ac.uk/user/tong/teaching.html','lecture notes on theoretical physics')}. I try to follow his example, but I’m not quite there yet.</p></div></div></section>'''
+    body = title('Teaching', 'Teaching', 'Course materials and notes from Yu Wang at the University of Florida.')
+    credit_4312 = '<p class="course-credit">I’m grateful to Amor Menezes and Matthew Hale for sharing their notes.</p>'
+    body += course(4312, 'Undergraduate', 'Control of Mechanical Engineering Systems', EML_4312_NOTES, credit_4312)
+    credit_6048 = ('<p class="course-credit">These notes are based on the second edition of '
+                   '<em>Reinforcement Learning: An Introduction</em> by Richard S. Sutton and Andrew G. Barto.</p>')
+    body += course(6048, 'Graduate', 'Machine Learning and System Control', EML_6048_NOTES, credit_6048)
+    about_6352 = f'''<div class="course-notes"><h3>About the notes</h3>
+      <p>In developing these notes, I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials. I also used AI tools to help polish the final text.</p>
+      <p>I really enjoyed the pedagogical style of David Tong’s {link('https://www.damtp.cam.ac.uk/user/tong/teaching.html','lecture notes on theoretical physics')}. I try to follow his example, but I’m not quite there yet.</p>
+    </div>'''
+    body += course(6352, 'Graduate', 'Optimal Estimation and Kalman Filtering', EML_6352_NOTES, about_6352)
+    return body
 
 def news():
     body = title('Lab news','Lab news','Awards, graduations, talks, and posters from the Embodied Intelligence Lab archive.')
