@@ -263,8 +263,7 @@ footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--mu
   .highlights li { grid-template-columns: 74px minmax(0, 1fr); column-gap: 14px; }
   .career-grid h2 { margin-bottom: 14px; }
   .career-item + .career-item { margin-top: 14px; }
-  .course { grid-template-columns: 1fr; gap: 24px; }
-  .course-number { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .course { grid-template-columns: 1fr; gap: 0; }
   .news-item { grid-template-columns: 1fr; gap: 0; }
   .news-date { margin-bottom: 8px; }
   .connect-section .text-link { display: block; margin: 14px 0 0; }
