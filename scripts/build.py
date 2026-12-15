@@ -222,9 +222,10 @@ def teaching():
     credit_6048 = ('<p class="course-credit">These notes are based on the second edition of '
                    '<em>Reinforcement Learning: An Introduction</em> by Richard S. Sutton and Andrew G. Barto.</p>')
     body += course(6048, 'Graduate', 'Machine Learning and System Control', EML_6048_NOTES, credit_6048)
-    about_6352 = f'''<div class="course-notes"><h3>About the notes</h3>
-      <p>In developing these notes, I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials. I also used AI tools to help polish the final text.</p>
+    about_6352 = f'''<p class="course-credit">I have drawn inspiration from the excellent treatments in Casella &amp; Berger’s <em>Mathematical Statistics</em> and Bruce Hajek’s <em>Random Processes for Engineers</em>. Special thanks to Prabir Barooah and Sanjay Lall for helping develop these materials.</p>
+        <div class="course-notes"><h3>About these notes</h3>
       <p>I really enjoyed the pedagogical style of David Tong’s {link('https://www.damtp.cam.ac.uk/user/tong/teaching.html','lecture notes on theoretical physics')}. I try to follow his example, but I’m not quite there yet.</p>
+      <p>I also used AI tools to help polish the final text.</p>
     </div>'''
     body += course(6352, 'Graduate', 'Optimal Estimation and Kalman Filtering', EML_6352_NOTES, about_6352)
     return body
